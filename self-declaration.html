@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1b8a44">
+    <title>SAMSEVA - Your Trusted Digital Service Center</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>(function(s){s.dataset.zone='12339556',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+</head>
+<body>
+
+    <header>
+        <div class="logo">SAMSEVA</div>
+        <button class="menu-toggle" id="mobile-menu-btn">☰</button>
+        <nav class="nav-links" id="nav-links">
+            <a href="#services">Services</a>
+            <a href="self-declaration.html">Self Declaration</a>
+            <a href="#apply">Apply</a>
+            <a href="#payment">Payment</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <style>
+        .service-link { display:block; text-decoration:none; color:inherit; }
+        .service-link:hover { border-color:var(--primary); transform:translateY(-2px); }
+        .service-link:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+    </style>
+
+    <section class="hero">
+        <h1>Your Trusted Digital Service Center</h1>
+        <p>Fast, secure, and reliable online services at your fingertips.</p>
+    </section>
+
+    <div class="container" id="services">
+        <h2 class="section-title">Available Services</h2>
+        <div class="grid">
+            <div class="card"><h3>PAN Card</h3><p>New application & correction.</p></div>
+            <div class="card"><h3>Aadhaar Update</h3><p>Address & mobile linking.</p></div>
+            <div class="card"><h3>Certificates</h3><p>Income, caste & residence.</p></div>
+            <div class="card"><h3>Govt Schemes</h3><p>State & central schemes.</p></div>
+            <a href="self-declaration.html" class="card service-link"><h3>Self Declaration</h3><p>Fill details and download declaration PDF.</p></a>
+        </div>
+    </div>
+
+    <div class="container" id="apply">
+        <h2 class="section-title">Apply for Services</h2>
+        <div class="form-container">
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                </div>
+
+                <!-- YAHAN SELECT SERVICE UPDATE KIYA GAYA HAI -->
+                <div class="form-group">
+                    <label>Select Service *</label>
+                    <select id="service" required>
+                        <option value="">-- Select Service --</option>
+                        <option value="PDF">PDF Document</option>
+                        <option value="Photo">Photo / Image</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Photograph (Optional)</label>
+                    <input type="file" id="photo" accept=".jpg,.jpeg,.png,.webp">
+                </div>
+
+                <div class="form-group">
+                    <label>Upload PDF Documents (Optional)</label>
+                    <input type="file" id="pdf" accept=".pdf">
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Instructions</label>
+                    <textarea id="instructions" rows="3" placeholder="Any specific details..."></textarea>
+                </div>
+                <button type="submit" class="btn" id="submitBtn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container" id="payment">
+        <h2 class="section-title">Scan & Pay</h2>
+        <div class="payment-box">
+            <p><strong>UPI Name:</strong> Sudhira Kumar</p>
+            <p><strong>UPI ID:</strong> <span id="upiId">ksudhira05-2@okicici</span></p>
+            <img src="upi.jpeg" alt="UPI QR Code" class="qr-image">
+            <button class="btn" onclick="copyUPI()" style="background-color: var(--primary-dark);">Copy UPI ID</button>
+            <p style="margin-top: 15px; font-size: 13px; color: var(--text-light);">Please complete the payment and keep the screenshot. We will contact you on WhatsApp.</p>
+        </div>
+    </div>
+
+    <div class="container" id="contact">
+        <div class="contact-section">
+            <h2>Need Help?</h2>
+            <p>Ladurma, Mohana, Gajapati, Odisha</p>
+            <p style="margin: 10px 0;"><strong>Helpline:</strong> 6301673296</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 liveSEVA. All rights reserved.</p>
+    </footer>
+
+    <div class="mobile-action-bar">
+        <a href="tel:6301673296" class="btn-call">📞 Call Now</a>
+        <a href="https://wa.me/916301673296" target="_blank" class="btn-wa">💬 WhatsApp</a>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+
+        function copyUPI() {
+            navigator.clipboard.writeText("ksudhira05-2@okicici");
+            alert("UPI ID copied!");
+        }
+
+        document.getElementById('applicationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.textContent = 'Submitting...';
+            btn.disabled = true;
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const instructions = document.getElementById('instructions').value;
+
+            const photoFile = document.getElementById('photo').files[0];
+            const pdfFile = document.getElementById('pdf').files[0];
+
+            if (photoFile && photoFile.size > 10 * 1024 * 1024) return alert("Photo > 10MB");
+            if (pdfFile && pdfFile.size > 10 * 1024 * 1024) return alert("PDF > 10MB");
+
+            try {
+                // UUID Generate karein
+                const uniqueId = crypto.randomUUID();
+                let uploadedFiles = []; // JSON Array banayenge
+
+                // Photo Upload
+                if (photoFile) {
+                    const photoExt = photoFile.name.split('.').pop();
+                    const photoPath = `${uniqueId}/photo.${photoExt}`;
+                    const { error } = await supabaseClient.storage.from('customer-documents').upload(photoPath, photoFile);
+                    if (error) throw error;
+                    uploadedFiles.push({ type: 'photo', path: photoPath, name: photoFile.name });
+                }
+
+                // PDF Upload
+                if (pdfFile) {
+                    const pdfPath = `${uniqueId}/document.pdf`;
+                    const { error } = await supabaseClient.storage.from('customer-documents').upload(pdfPath, pdfFile);
+                    if (error) throw error;
+                    uploadedFiles.push({ type: 'pdf', path: pdfPath, name: pdfFile.name });
+                }
+
+                // Database mein insert karein
+                const { error: dbError } = await supabaseClient.from('submissions').insert([{
+                    id: uniqueId,
+                    customer_name: name,
+                    mobile: phone,
+                    service: service,
+                    instructions: instructions,
+                    files: uploadedFiles // JSON Array
+                }]);
+
+                if (dbError) throw dbError;
+
+                alert(`Application Submitted Successfully!\nYour ID is: ${uniqueId}`);
+                document.getElementById('applicationForm').reset();
+
+            } catch (error) {
+                console.error(error);
+                alert('Error: ' + error.message);
+            } finally {
+                btn.textContent = 'Submit Application';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
