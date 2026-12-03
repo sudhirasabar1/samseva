@@ -1,555 +1,144 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1b8a44">
-<title>Self Declaration Generator | SAMSEVA</title>
-
+<title>SAMSEVA | Self Declaration</title>
 <style>
-:root {
-  --green: #1b8a44;
-  --dark: #126631;
-  --light: #e8f5e9;
-  --border: #ddd;
-}
-* {
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-body {
-  margin: 0;
-  background: #f7faf8;
-  color: #222;
-  line-height: 1.6;
-}
-header {
-  background: white;
-  padding: 16px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 2px 8px #0001;
-}
-header a {
-  color: var(--green);
-  text-decoration: none;
-  font-weight: bold;
-}
-.brand {
-  font-size: 23px;
-}
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px 14px;
-}
-.intro {
-  text-align: center;
-  padding: 15px 0;
-}
-h1 {
-  color: var(--dark);
-}
-.notice {
-  background: #fff8e8;
-  padding: 12px;
-  border-radius: 10px;
-  margin-bottom: 15px;
-}
-form {
-  background: white;
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-h2 {
-  color: var(--dark);
-  font-size: 20px;
-  margin-top: 25px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-.field {
-  margin-bottom: 12px;
-}
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-input, select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 16px;
-}
-.income-row {
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-}
-.total {
-  background: var(--light);
-  color: var(--dark);
-  padding: 15px;
-  margin-top: 15px;
-  border-radius: 8px;
-  font-weight: bold;
-  display: flex;
-  justify-content: space-between;
-}
-.declaration {
-  background: #f8faf9;
-  padding: 14px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-}
-.check {
-  display: flex;
-  gap: 10px;
-  margin: 18px 0;
-}
-.check input {
-  width: 18px;
-  height: 18px;
-}
-.buttons {
-  display: grid;
-  gap: 10px;
-}
-button {
-  padding: 14px;
-  border: 0;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.generate {
-  background: var(--green);
-  color: white;
-}
-.clear {
-  background: #eee;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #666;
-}
-@media (min-width: 650px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .full {
-    grid-column: span 2;
-  }
-  form {
-    padding: 30px;
-  }
-  .buttons {
-    grid-template-columns: 2fr 1fr;
-  }
-}
+:root{--green:#087a46;--dark:#064b2c;--light:#eaf7ef;--line:#d8e3dc;--ink:#1e2a23}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f7f4;color:var(--ink)}
+header{background:linear-gradient(120deg,var(--dark),var(--green));color:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:800;letter-spacing:2px}.brand small{display:block;font-size:12px;letter-spacing:1px;font-weight:500;margin-top:5px}
+header a{color:white;text-decoration:none;border:1px solid #ffffff80;padding:10px 16px;border-radius:8px}
+main{max-width:1250px;margin:28px auto;padding:0 16px}
+.heading{text-align:center;margin-bottom:22px}.heading h1{margin:0;color:var(--dark);font-size:28px}.heading p{color:#607267;margin:8px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #163d2410;padding:22px}
+.panel h2{font-size:19px;margin:0 0 18px;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:#405348}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;font-size:14px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #9bd7b4;border-color:var(--green)}
+.note{font-size:12px;color:#718076;margin-top:5px}
+.income-title{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--dark);padding-top:7px}
+.total-box{grid-column:1/-1;background:var(--light);border:1px solid #c6e8d2;border-radius:9px;padding:13px;display:flex;justify-content:space-between;gap:12px;font-weight:800}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:9px;padding:13px 17px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--green);color:white}.secondary{background:#e7eee9;color:var(--dark)}
+.preview-wrap{position:sticky;top:15px}
+.preview-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.preview-label h2{margin:0;border:0;padding:0}
+.live{font-size:11px;background:#e3f8eb;color:#087a46;padding:5px 9px;border-radius:20px;font-weight:800}
+.paper{background:white;border:1px solid #d7d7d7;padding:24px 22px;min-height:600px;color:#111;font-family:"Times New Roman",serif;box-shadow:0 3px 12px #0000000c}
+.paper h3{text-align:center;text-decoration:underline;font-size:18px;margin:0 0 22px}
+.paper p{font-size:14px;line-height:1.75;margin:0 0 13px}
+.paper .blank{display:inline-block;min-width:65px;border-bottom:1px dotted #555;min-height:16px;padding:0 3px}
+.paper .wide{min-width:110px}.paper .sig{display:flex;justify-content:space-between;margin-top:42px;font-size:14px}
+.paper .income{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:13px}
+.paper .income td{border:1px solid #777;padding:6px}
+.paper .income td:last-child{text-align:right;width:100px}
+footer{text-align:center;color:#7a887f;font-size:12px;padding:25px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:16px}.heading h1{font-size:23px}.paper{padding:18px 14px}}
+@media print{body{background:white}.form-panel,header,.heading,footer,.preview-label{display:none!important}.layout{display:block}.preview-wrap{position:static}.panel{border:0;box-shadow:none;padding:0}.paper{border:0;box-shadow:none;min-height:0}}
 </style>
 </head>
-
 <body>
-<header>
-  <a class="brand" href="index.html">SAMSEVA</a>
-  <a href="index.html">← Home</a>
-</header>
-
+<header><div class="brand">SAMSEVA<small>ONLINE SERVICE CENTER</small></div><a href="index.html">← Back to Home</a></header>
 <main>
-  <div class="intro">
-    <p><strong>SAMSEVA DIGITAL SERVICES</strong></p>
-    <h1>Self Declaration Generator</h1>
-    <p>Fill details and download your Self Declaration PDF.</p>
-  </div>
-
-  <div class="notice">
-    <strong>Important:</strong> Enter correct details and check the PDF before printing and signing.
-  </div>
-
-  <form id="declarationForm">
-    <h2>Applicant Details</h2>
-
-    <div class="grid">
-      <div class="field full">
-        <label>Applicant Name *</label>
-        <input id="applicantName" required placeholder="Full name">
-      </div>
-
-      <div class="field full">
-        <label>Son / Daughter / Wife of Shri *</label>
-        <input id="parentName" required>
-      </div>
-
-      <div class="field">
-        <label>Age *</label>
-        <input id="age" type="number" min="1" max="120" required>
-      </div>
-
-      <div class="field">
-        <label>Year *</label>
-        <input id="year" type="number" required>
-      </div>
-
-      <div class="field">
-        <label>Caste *</label>
-        <select id="caste" required>
-          <option value="">Select caste</option>
-          <option>SC</option>
-          <option>ST</option>
-          <option>OBC</option>
-          <option>SEBC</option>
-          <option>General</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Sub-caste</label>
-        <input id="subCaste">
-      </div>
-
-      <div class="field">
-        <label>Village *</label>
-        <input id="village" required>
-      </div>
-
-      <div class="field">
-        <label>Post Office (PO) *</label>
-        <input id="po" required>
-      </div>
-
-      <div class="field">
-        <label>Police Station (PS) *</label>
-        <input id="ps" required>
-      </div>
-
-      <div class="field">
-        <label>Tahasil *</label>
-        <input id="tahasil" required>
-      </div>
-
-      <div class="field">
-        <label>District *</label>
-        <input id="district" required>
-      </div>
-
-      <div class="field">
-        <label>State</label>
-        <input id="state" value="Odisha">
-      </div>
-
-      <div class="field full">
-        <label>PIN Code *</label>
-        <input id="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
-      </div>
-    </div>
-
-    <h2>Annual Family Income Details</h2>
-
-    <div class="field">
-      <label>Financial Year *</label>
-      <input id="financialYear" placeholder="Example: 2025-26" required>
-    </div>
-
-    <p>Enter annual income from each source.</p>
-
-    <div class="income-row">
-      <label>Agriculture / Farming / Horticulture</label>
-      <input id="agriculture" type="number" min="0" value="0">
-    </div>
-
-    <div class="income-row">
-      <label>Salary / Wages / Pension</label>
-      <input id="salary" type="number" min="0" value="0">
-    </div>
-
-    <div class="income-row">
-      <label>Business / Trade / Profession</label>
-      <input id="business" type="number" min="0" value="0">
-    </div>
-
-    <div class="income-row">
-      <label>Other Sources (Rent / Interest)</label>
-      <input id="other" type="number" min="0" value="0">
-    </div>
-
-    <div class="total">
-      <span>Total Annual Family Income</span>
-      <span id="totalIncome">₹ 0</span>
-    </div>
-
-    <h2>Declaration & Signing</h2>
-
-    <p class="declaration">
-      I do hereby declare that, the information given above and in the
-      enclosed documents is true to the best of my knowledge and belief,
-      and nothing has been concealed therein. I am well aware of the fact
-      that, if the information given by me is proved false / not true,
-      I will be liable for action as per the law. Also, if any benefits
-      availed by me shall be summarily withdrawn.
-    </p>
-
-    <div class="grid">
-      <div class="field">
-        <label>Date *</label>
-        <input id="date" type="date" required>
-      </div>
-
-      <div class="field">
-        <label>Place *</label>
-        <input id="place" required>
-      </div>
-    </div>
-
-    <label class="check">
-      <input type="checkbox" id="confirm" required>
-      I confirm that the information entered is correct.
-    </label>
-
-    <div class="buttons">
-      <button class="generate" type="submit">Generate & Download PDF</button>
-      <button class="clear" type="reset">Clear Form</button>
-    </div>
-
-    <p style="text-align:center;font-size:12px;color:#666">
-      Your form data stays in this browser and is not sent to SAMSEVA.
-    </p>
-  </form>
-
-  <footer>© SAMSEVA · Self Declaration Generator</footer>
+<div class="heading"><h1>Self Declaration Form</h1><p>Fill the details and check the live preview before downloading.</p></div>
+<div class="layout">
+<section class="panel form-panel">
+<h2>Applicant Details</h2>
+<form id="declarationForm">
+<div class="grid">
+<div class="field"><label for="applicantName">Applicant Full Name *</label><input id="applicantName" required placeholder="Enter full name"></div>
+<div class="field"><label for="parentName">Father / Husband / Guardian Name *</label><input id="parentName" required placeholder="Enter name"></div>
+<div class="field"><label for="age">Age *</label><input id="age" type="number" min="1" required placeholder="Age in years"></div>
+<div class="field"><label for="year">Year (if applicable)</label><input id="year" placeholder="Enter year"></div>
+<div class="field"><label for="caste">Caste *</label><input id="caste" required placeholder="Enter caste"></div>
+<div class="field"><label for="subCaste">Sub-caste</label><input id="subCaste" placeholder="Enter sub-caste"></div>
+<div class="field"><label for="village">Village *</label><input id="village" required></div>
+<div class="field"><label for="po">Post Office *</label><input id="po" required></div>
+<div class="field"><label for="ps">Police Station *</label><input id="ps" required></div>
+<div class="field"><label for="tahasil">Tahasil *</label><input id="tahasil" required></div>
+<div class="field"><label for="district">District *</label><input id="district" required></div>
+<div class="field"><label for="state">State</label><input id="state" value="Odisha"></div>
+<div class="field"><label for="pin">PIN Code</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="6 digit PIN"></div>
+<div class="field"><label for="financialYear">Financial Year *</label><input id="financialYear" required placeholder="e.g. 2026-27"></div>
+<div class="income-title">Annual Family Income (₹)</div>
+<div class="field"><label for="agriculture">Agriculture</label><input id="agriculture" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="salary">Salary / Employment</label><input id="salary" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="business">Business / Trade</label><input id="business" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label for="other">Other Income</label><input id="other" type="number" min="0" step="1" value="0"></div>
+<div class="total-box"><span>Total Annual Family Income</span><span>₹ <span id="totalDisplay">0</span></span></div>
+<div class="field"><label for="date">Date *</label><input id="date" type="date" required></div>
+<div class="field"><label for="place">Place *</label><input id="place" required placeholder="Place"></div>
+</div>
+<p class="note">Please verify all information before printing or saving as PDF.</p>
+<div class="actions"><button class="primary" type="button" id="downloadPdf">Download PDF</button><button class="secondary" type="button" id="printForm">Print Preview</button><button class="secondary" type="reset">Clear Form</button></div>
+</form>
+</section>
+<section class="panel preview-wrap">
+<div class="preview-label"><h2>Live Preview</h2><span class="live">● LIVE</span></div>
+<div class="paper" id="livePreview">
+<h3>SELF DECLARATION</h3>
+<p>I, <span class="blank wide" id="pvName"></span>, son/daughter/wife of <span class="blank wide" id="pvParent"></span>, aged <span class="blank" id="pvAge"></span> years, (year <span class="blank" id="pvYear"></span>), belonging to caste <span class="blank" id="pvCaste"></span> and sub-caste <span class="blank" id="pvSubCaste"></span>, resident of village <span class="blank wide" id="pvVillage"></span>, Post Office <span class="blank" id="pvPO"></span>, Police Station <span class="blank" id="pvPS"></span>, Tahasil <span class="blank" id="pvTahasil"></span>, District <span class="blank" id="pvDistrict"></span>, State <span class="blank" id="pvState"></span>, PIN <span class="blank" id="pvPIN"></span>, hereby declare the following details:</p>
+<p>My family's annual income for the financial year <span class="blank" id="pvFY"></span> is as follows:</p>
+<table class="income"><tr><td>Agriculture</td><td>₹ <span id="pvAgriculture">0</span></td></tr><tr><td>Salary / Employment</td><td>₹ <span id="pvSalary">0</span></td></tr><tr><td>Business / Trade</td><td>₹ <span id="pvBusiness">0</span></td></tr><tr><td>Other Income</td><td>₹ <span id="pvOther">0</span></td></tr><tr><td><b>Total Annual Family Income</b></td><td><b>₹ <span id="pvTotal">0</span></b></td></tr></table>
+<p>I hereby declare that the information furnished above is true and correct to the best of my knowledge and belief. If any information is found to be false, I shall be responsible for the consequences as per rules.</p>
+<div class="sig"><div>Date: <span class="blank" id="pvDate"></span><br><br>Place: <span class="blank" id="pvPlace"></span></div><div style="text-align:right;margin-top:25px">Signature of Applicant</div></div>
+</div>
+</section>
+</div>
 </main>
-
+<footer>SAMSEVA • Online Service Center</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
 <script>
-const form = document.getElementById("declarationForm");
-const incomeIds = ["agriculture", "salary", "business", "other"];
-
-function value(id) {
-  return (document.getElementById(id).value || "").trim();
-}
-
-function totalIncome() {
-  return incomeIds.reduce((sum, id) => {
-    return sum + Math.max(0, Number(document.getElementById(id).value) || 0);
-  }, 0);
-}
-
-function updateTotal() {
-  document.getElementById("totalIncome").textContent =
-    "₹ " + totalIncome().toLocaleString("en-IN");
-}
-
-incomeIds.forEach(id => {
-  document.getElementById(id).addEventListener("input", updateTotal);
-});
-
-document.getElementById("date").value =
-  new Date().toISOString().slice(0, 10);
-
-function numberToWords(number) {
-  if (number === 0) return "zero";
-
-  const ones = [
-    "", "one", "two", "three", "four", "five", "six", "seven",
-    "eight", "nine", "ten", "eleven", "twelve", "thirteen",
-    "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"
-  ];
-
-  const tens = [
-    "", "", "twenty", "thirty", "forty", "fifty",
-    "sixty", "seventy", "eighty", "ninety"
-  ];
-
-  function underThousand(n) {
-    let result = "";
-
-    if (n >= 100) {
-      result += ones[Math.floor(n / 100)] + " hundred";
-      n %= 100;
-      if (n) result += " ";
-    }
-
-    if (n < 20) {
-      result += ones[n];
-    } else {
-      result += tens[Math.floor(n / 10)];
-      if (n % 10) result += " " + ones[n % 10];
-    }
-
-    return result;
-  }
-
-  const units = [
-    ["crore", 10000000],
-    ["lakh", 100000],
-    ["thousand", 1000],
-    ["", 1]
-  ];
-
-  let result = "";
-
-  for (const [name, value] of units) {
-    const part = Math.floor(number / value);
-
-    if (part) {
-      result += (result ? " " : "") + underThousand(part);
-      if (name) result += " " + name;
-      number %= value;
-    }
-  }
-
-  return result || "zero";
-}
-
-function wrappedText(doc, text, x, y, width) {
-  const lines = doc.splitTextToSize(text, width);
-  doc.text(lines, x, y);
-  return y + lines.length * 5;
-}
-
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
-
-  if (!form.reportValidity()) return;
-
-  if (!window.jspdf || !window.jspdf.jsPDF) {
-    alert("PDF library not loaded. Please check internet connection.");
-    return;
-  }
-
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF("p", "mm", "a4");
-
-  const left = 16;
-  const width = 178;
-  let y = 18;
-
-  doc.setFont("times", "bold");
-  doc.setFontSize(16);
-  doc.text("SELF DECLARATION", 105, y, { align: "center" });
-
-  y += 12;
-  doc.setFont("times", "normal");
-  doc.setFontSize(10.5);
-
-  y = wrappedText(doc,
-    "I Smt / Sri / Kumari " + value("applicantName"),
-    left, y, width) + 2;
-
-  y = wrappedText(doc,
-    "Son / Daughter / Wife of Shri " + value("parentName") +
-    "     Age: " + value("age"),
-    left, y, width) + 2;
-
-  y = wrappedText(doc,
-    "Year: " + value("year") +
-    "     Caste: " + value("caste") +
-    "     Sub Caste: " + (value("subCaste") || "—"),
-    left, y, width) + 2;
-
-  y = wrappedText(doc,
-    "Resident of village: " + value("village") +
-    ", PO: " + value("po") + ", PS: " + value("ps"),
-    left, y, width) + 2;
-
-  y = wrappedText(doc,
-    "Tahasil: " + value("tahasil") +
-    "     District: " + value("district") +
-    "     State: " + value("state") +
-    "     PIN: " + value("pin"),
-    left, y, width) + 5;
-
-  const total = totalIncome();
-
-  doc.setFont("times", "bold");
-  doc.setFontSize(11);
-  doc.text("Annual Family Income Details Declaration:", left, y);
-  y += 7;
-
-  doc.setFont("times", "normal");
-  doc.setFontSize(10);
-
-  y = wrappedText(doc,
-    "I hereby declare that the total annual income of my family from all sources during the financial year " +
-    value("financialYear") + " is Rs. " +
-    total.toLocaleString("en-IN") + " (Rupees " +
-    numberToWords(Math.round(total)) +
-    " only) as per the details given below:",
-    left, y, width) + 4;
-
-  const rows = [
-    ["1", "Agriculture Land / Farming / Horticulture", value("agriculture") || "0"],
-    ["2", "Salary / Wages / Remuneration / Pension", value("salary") || "0"],
-    ["3", "Business / Trade / Commerce / Profession", value("business") || "0"],
-    ["4", "Other Sources (Rent, Interest, etc.)", value("other") || "0"]
-  ];
-
-  doc.setFontSize(9);
-
-  rows.forEach(row => {
-    doc.text(row[0] + ". " + row[1], left, y);
-    doc.text("Rs. " + Number(row[2]).toLocaleString("en-IN"), 194, y, {
-      align: "right"
-    });
-    y += 7;
+const form=document.getElementById('declarationForm');
+const incomeIds=['agriculture','salary','business','other'];
+const previewMap={applicantName:'pvName',parentName:'pvParent',age:'pvAge',year:'pvYear',caste:'pvCaste',subCaste:'pvSubCaste',village:'pvVillage',po:'pvPO',ps:'pvPS',tahasil:'pvTahasil',district:'pvDistrict',state:'pvState',pin:'pvPIN',financialYear:'pvFY',agriculture:'pvAgriculture',salary:'pvSalary',business:'pvBusiness',other:'pvOther',date:'pvDate',place:'pvPlace'};
+function money(n){return Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});}
+function totalIncome(){return incomeIds.reduce((sum,id)=>sum+Math.max(0,Number(document.getElementById(id).value)||0),0);}
+function updateLivePreview(){
+  Object.entries(previewMap).forEach(([inputId,previewId])=>{
+    const input=document.getElementById(inputId), target=document.getElementById(previewId);
+    if(input&&target)target.textContent=input.value.trim()||' ';
   });
-
-  y += 3;
-  doc.setFont("times", "bold");
-  doc.text("Total Annual Family Income: Rs. " +
-    total.toLocaleString("en-IN"), left, y);
-
-  y += 10;
-  doc.setFont("times", "normal");
-  doc.setFontSize(10);
-
-  y = wrappedText(doc,
-    "I do hereby declare that, the information given above and in the enclosed documents is true to the best of my knowledge and belief, and nothing has been concealed therein.",
-    left, y, width) + 5;
-
-  y = wrappedText(doc,
-    "I am well aware of the fact that, if the information given by me is proved false / not true, I will be liable for action as per the law. Also, if any benefits availed by me shall be summarily withdrawn.",
-    left, y, width) + 12;
-
-  if (y > 255) {
-    doc.addPage();
-    y = 20;
-  }
-
-  doc.text("Date: " + value("date"), left, y);
-  y += 9;
-  doc.text("Place: " + value("place"), left, y);
-
-  doc.setFont("times", "bold");
-  doc.text("Signature of the Candidate", 194, y + 12, {
-    align: "right"
-  });
-
-  const filename = value("applicantName")
-    .replace(/[^a-z0-9-_]+/gi, "_");
-
-  doc.save("Self-Declaration-" + filename + ".pdf");
+  const total=totalIncome();
+  document.getElementById('totalDisplay').textContent=money(total);
+  document.getElementById('pvTotal').textContent=money(total);
+  incomeIds.forEach(id=>document.getElementById('pv'+id.charAt(0).toUpperCase()+id.slice(1)).textContent=money(document.getElementById(id).value));
+}
+form.addEventListener('input',updateLivePreview);
+form.addEventListener('change',updateLivePreview);
+form.addEventListener('reset',()=>setTimeout(updateLivePreview,0));
+document.getElementById('printForm').addEventListener('click',()=>{updateLivePreview();window.print();});
+document.getElementById('downloadPdf').addEventListener('click',()=>{
+  updateLivePreview();
+  if(!form.reportValidity())return;
+  if(!window.jspdf){alert('PDF library could not load. Please check internet connection and try again.');return;}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  const left=18,right=192,width=174;let y=20;
+  doc.setFont('times','bold');doc.setFontSize(16);doc.text('SELF DECLARATION',105,y,{align:'center'});y+=13;
+  doc.setFont('times','normal');doc.setFontSize(11);
+  const val=id=>document.getElementById(id).value.trim()||'________';
+  const paragraphs=[
+    `I, ${val('applicantName')}, son/daughter/wife of ${val('parentName')}, aged ${val('age')} years, (year ${val('year')}), belonging to caste ${val('caste')} and sub-caste ${val('subCaste')}, resident of village ${val('village')}, Post Office ${val('po')}, Police Station ${val('ps')}, Tahasil ${val('tahasil')}, District ${val('district')}, State ${val('state')}, PIN ${val('pin')}, hereby declare the following details:`,
+    `My family's annual income for the financial year ${val('financialYear')} is as follows:`
+  ];
+  paragraphs.forEach(p=>{const lines=doc.splitTextToSize(p,width);doc.text(lines,left,y);y+=lines.length*6+5;});
+  const rows=[['Agriculture',money(val('agriculture'))],['Salary / Employment',money(val('salary'))],['Business / Trade',money(val('business'))],['Other Income',money(val('other'))],['Total Annual Family Income',money(totalIncome())]];
+  rows.forEach((r,i)=>{if(y>255){doc.addPage();y=20;}doc.rect(left,y,width,8);doc.text(r[0],left+3,y+5.5);doc.text('Rs. '+r[1],right-3,y+5.5,{align:'right'});y+=8;});
+  y+=8;const declaration='I hereby declare that the information furnished above is true and correct to the best of my knowledge and belief. If any information is found to be false, I shall be responsible for the consequences as per rules.';
+  const lines=doc.splitTextToSize(declaration,width);if(y+lines.length*6>265){doc.addPage();y=20;}doc.text(lines,left,y);y+=lines.length*6+20;
+  if(y>260){doc.addPage();y=25;}
+  doc.text('Date: '+val('date'),left,y);doc.text('Place: '+val('place'),left,y+9);doc.text('Signature of Applicant',right,y+20,{align:'right'});
+  doc.save('SAMSEVA-Self-Declaration.pdf');
 });
-
-form.addEventListener("reset", function() {
-  setTimeout(() => {
-    updateTotal();
-    document.getElementById("date").value =
-      new Date().toISOString().slice(0, 10);
-  }, 0);
-});
-
-updateTotal();
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+updateLivePreview();
 </script>
 </body>
 </html>
