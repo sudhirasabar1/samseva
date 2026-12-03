@@ -1,195 +1,555 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#1b8a44">
-    <title>SAMSEVA - Your Trusted Digital Service Center</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>(function(s){s.dataset.zone='12339556',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1b8a44">
+<title>Self Declaration Generator | SAMSEVA</title>
 
+<style>
+:root {
+  --green: #1b8a44;
+  --dark: #126631;
+  --light: #e8f5e9;
+  --border: #ddd;
+}
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+body {
+  margin: 0;
+  background: #f7faf8;
+  color: #222;
+  line-height: 1.6;
+}
+header {
+  background: white;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px #0001;
+}
+header a {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: bold;
+}
+.brand {
+  font-size: 23px;
+}
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px 14px;
+}
+.intro {
+  text-align: center;
+  padding: 15px 0;
+}
+h1 {
+  color: var(--dark);
+}
+.notice {
+  background: #fff8e8;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+form {
+  background: white;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+h2 {
+  color: var(--dark);
+  font-size: 20px;
+  margin-top: 25px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.field {
+  margin-bottom: 12px;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+.income-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+.total {
+  background: var(--light);
+  color: var(--dark);
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+.declaration {
+  background: #f8faf9;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+.check {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+}
+.buttons {
+  display: grid;
+  gap: 10px;
+}
+button {
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.generate {
+  background: var(--green);
+  color: white;
+}
+.clear {
+  background: #eee;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #666;
+}
+@media (min-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .full {
+    grid-column: span 2;
+  }
+  form {
+    padding: 30px;
+  }
+  .buttons {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+</style>
 </head>
+
 <body>
+<header>
+  <a class="brand" href="index.html">SAMSEVA</a>
+  <a href="index.html">← Home</a>
+</header>
 
-    <header>
-        <div class="logo">SAMSEVA</div>
-        <button class="menu-toggle" id="mobile-menu-btn">☰</button>
-        <nav class="nav-links" id="nav-links">
-            <a href="#services">Services</a>
-            <a href="self-declaration.html">Self Declaration</a>
-            <a href="#apply">Apply</a>
-            <a href="#payment">Payment</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+<main>
+  <div class="intro">
+    <p><strong>SAMSEVA DIGITAL SERVICES</strong></p>
+    <h1>Self Declaration Generator</h1>
+    <p>Fill details and download your Self Declaration PDF.</p>
+  </div>
 
-    <style>
-        .service-link { display:block; text-decoration:none; color:inherit; }
-        .service-link:hover { border-color:var(--primary); transform:translateY(-2px); }
-        .service-link:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
-    </style>
+  <div class="notice">
+    <strong>Important:</strong> Enter correct details and check the PDF before printing and signing.
+  </div>
 
-    <section class="hero">
-        <h1>Your Trusted Digital Service Center</h1>
-        <p>Fast, secure, and reliable online services at your fingertips.</p>
-    </section>
+  <form id="declarationForm">
+    <h2>Applicant Details</h2>
 
-    <div class="container" id="services">
-        <h2 class="section-title">Available Services</h2>
-        <div class="grid">
-            <div class="card"><h3>PAN Card</h3><p>New application & correction.</p></div>
-            <div class="card"><h3>Aadhaar Update</h3><p>Address & mobile linking.</p></div>
-            <div class="card"><h3>Certificates</h3><p>Income, caste & residence.</p></div>
-            <div class="card"><h3>Govt Schemes</h3><p>State & central schemes.</p></div>
-            <a href="self-declaration.html" class="card service-link"><h3>Self Declaration</h3><p>Fill details and download declaration PDF.</p></a>
-        </div>
+    <div class="grid">
+      <div class="field full">
+        <label>Applicant Name *</label>
+        <input id="applicantName" required placeholder="Full name">
+      </div>
+
+      <div class="field full">
+        <label>Son / Daughter / Wife of Shri *</label>
+        <input id="parentName" required>
+      </div>
+
+      <div class="field">
+        <label>Age *</label>
+        <input id="age" type="number" min="1" max="120" required>
+      </div>
+
+      <div class="field">
+        <label>Year *</label>
+        <input id="year" type="number" required>
+      </div>
+
+      <div class="field">
+        <label>Caste *</label>
+        <select id="caste" required>
+          <option value="">Select caste</option>
+          <option>SC</option>
+          <option>ST</option>
+          <option>OBC</option>
+          <option>SEBC</option>
+          <option>General</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Sub-caste</label>
+        <input id="subCaste">
+      </div>
+
+      <div class="field">
+        <label>Village *</label>
+        <input id="village" required>
+      </div>
+
+      <div class="field">
+        <label>Post Office (PO) *</label>
+        <input id="po" required>
+      </div>
+
+      <div class="field">
+        <label>Police Station (PS) *</label>
+        <input id="ps" required>
+      </div>
+
+      <div class="field">
+        <label>Tahasil *</label>
+        <input id="tahasil" required>
+      </div>
+
+      <div class="field">
+        <label>District *</label>
+        <input id="district" required>
+      </div>
+
+      <div class="field">
+        <label>State</label>
+        <input id="state" value="Odisha">
+      </div>
+
+      <div class="field full">
+        <label>PIN Code *</label>
+        <input id="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+      </div>
     </div>
 
-    <div class="container" id="apply">
-        <h2 class="section-title">Apply for Services</h2>
-        <div class="form-container">
-            <form id="applicationForm">
-                <div class="form-group">
-                    <label>Full Name *</label>
-                    <input type="text" id="name" required placeholder="Enter your full name">
-                </div>
-                <div class="form-group">
-                    <label>Mobile Number *</label>
-                    <input type="tel" id="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
-                </div>
+    <h2>Annual Family Income Details</h2>
 
-                <!-- YAHAN SELECT SERVICE UPDATE KIYA GAYA HAI -->
-                <div class="form-group">
-                    <label>Select Service *</label>
-                    <select id="service" required>
-                        <option value="">-- Select Service --</option>
-                        <option value="PDF">PDF Document</option>
-                        <option value="Photo">Photo / Image</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Upload Photograph (Optional)</label>
-                    <input type="file" id="photo" accept=".jpg,.jpeg,.png,.webp">
-                </div>
-
-                <div class="form-group">
-                    <label>Upload PDF Documents (Optional)</label>
-                    <input type="file" id="pdf" accept=".pdf">
-                </div>
-
-                <div class="form-group">
-                    <label>Additional Instructions</label>
-                    <textarea id="instructions" rows="3" placeholder="Any specific details..."></textarea>
-                </div>
-                <button type="submit" class="btn" id="submitBtn">Submit Application</button>
-            </form>
-        </div>
+    <div class="field">
+      <label>Financial Year *</label>
+      <input id="financialYear" placeholder="Example: 2025-26" required>
     </div>
 
-    <div class="container" id="payment">
-        <h2 class="section-title">Scan & Pay</h2>
-        <div class="payment-box">
-            <p><strong>UPI Name:</strong> Sudhira Kumar</p>
-            <p><strong>UPI ID:</strong> <span id="upiId">ksudhira05-2@okicici</span></p>
-            <img src="upi.jpeg" alt="UPI QR Code" class="qr-image">
-            <button class="btn" onclick="copyUPI()" style="background-color: var(--primary-dark);">Copy UPI ID</button>
-            <p style="margin-top: 15px; font-size: 13px; color: var(--text-light);">Please complete the payment and keep the screenshot. We will contact you on WhatsApp.</p>
-        </div>
+    <p>Enter annual income from each source.</p>
+
+    <div class="income-row">
+      <label>Agriculture / Farming / Horticulture</label>
+      <input id="agriculture" type="number" min="0" value="0">
     </div>
 
-    <div class="container" id="contact">
-        <div class="contact-section">
-            <h2>Need Help?</h2>
-            <p>Ladurma, Mohana, Gajapati, Odisha</p>
-            <p style="margin: 10px 0;"><strong>Helpline:</strong> 6301673296</p>
-        </div>
+    <div class="income-row">
+      <label>Salary / Wages / Pension</label>
+      <input id="salary" type="number" min="0" value="0">
     </div>
 
-    <footer>
-        <p>&copy; 2024 liveSEVA. All rights reserved.</p>
-    </footer>
-
-    <div class="mobile-action-bar">
-        <a href="tel:6301673296" class="btn-call">📞 Call Now</a>
-        <a href="https://wa.me/916301673296" target="_blank" class="btn-wa">💬 WhatsApp</a>
+    <div class="income-row">
+      <label>Business / Trade / Profession</label>
+      <input id="business" type="number" min="0" value="0">
     </div>
 
-    <script src="config.js"></script>
-    <script>
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const navLinks = document.getElementById('nav-links');
-        menuBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
-        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('active')));
+    <div class="income-row">
+      <label>Other Sources (Rent / Interest)</label>
+      <input id="other" type="number" min="0" value="0">
+    </div>
 
-        function copyUPI() {
-            navigator.clipboard.writeText("ksudhira05-2@okicici");
-            alert("UPI ID copied!");
-        }
+    <div class="total">
+      <span>Total Annual Family Income</span>
+      <span id="totalIncome">₹ 0</span>
+    </div>
 
-        document.getElementById('applicationForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('submitBtn');
-            btn.textContent = 'Submitting...';
-            btn.disabled = true;
+    <h2>Declaration & Signing</h2>
 
-            const name = document.getElementById('name').value;
-            const phone = document.getElementById('phone').value;
-            const service = document.getElementById('service').value;
-            const instructions = document.getElementById('instructions').value;
+    <p class="declaration">
+      I do hereby declare that, the information given above and in the
+      enclosed documents is true to the best of my knowledge and belief,
+      and nothing has been concealed therein. I am well aware of the fact
+      that, if the information given by me is proved false / not true,
+      I will be liable for action as per the law. Also, if any benefits
+      availed by me shall be summarily withdrawn.
+    </p>
 
-            const photoFile = document.getElementById('photo').files[0];
-            const pdfFile = document.getElementById('pdf').files[0];
+    <div class="grid">
+      <div class="field">
+        <label>Date *</label>
+        <input id="date" type="date" required>
+      </div>
 
-            if (photoFile && photoFile.size > 10 * 1024 * 1024) return alert("Photo > 10MB");
-            if (pdfFile && pdfFile.size > 10 * 1024 * 1024) return alert("PDF > 10MB");
+      <div class="field">
+        <label>Place *</label>
+        <input id="place" required>
+      </div>
+    </div>
 
-            try {
-                // UUID Generate karein
-                const uniqueId = crypto.randomUUID();
-                let uploadedFiles = []; // JSON Array banayenge
+    <label class="check">
+      <input type="checkbox" id="confirm" required>
+      I confirm that the information entered is correct.
+    </label>
 
-                // Photo Upload
-                if (photoFile) {
-                    const photoExt = photoFile.name.split('.').pop();
-                    const photoPath = `${uniqueId}/photo.${photoExt}`;
-                    const { error } = await supabaseClient.storage.from('customer-documents').upload(photoPath, photoFile);
-                    if (error) throw error;
-                    uploadedFiles.push({ type: 'photo', path: photoPath, name: photoFile.name });
-                }
+    <div class="buttons">
+      <button class="generate" type="submit">Generate & Download PDF</button>
+      <button class="clear" type="reset">Clear Form</button>
+    </div>
 
-                // PDF Upload
-                if (pdfFile) {
-                    const pdfPath = `${uniqueId}/document.pdf`;
-                    const { error } = await supabaseClient.storage.from('customer-documents').upload(pdfPath, pdfFile);
-                    if (error) throw error;
-                    uploadedFiles.push({ type: 'pdf', path: pdfPath, name: pdfFile.name });
-                }
+    <p style="text-align:center;font-size:12px;color:#666">
+      Your form data stays in this browser and is not sent to SAMSEVA.
+    </p>
+  </form>
 
-                // Database mein insert karein
-                const { error: dbError } = await supabaseClient.from('submissions').insert([{
-                    id: uniqueId,
-                    customer_name: name,
-                    mobile: phone,
-                    service: service,
-                    instructions: instructions,
-                    files: uploadedFiles // JSON Array
-                }]);
+  <footer>© SAMSEVA · Self Declaration Generator</footer>
+</main>
 
-                if (dbError) throw dbError;
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-                alert(`Application Submitted Successfully!\nYour ID is: ${uniqueId}`);
-                document.getElementById('applicationForm').reset();
+<script>
+const form = document.getElementById("declarationForm");
+const incomeIds = ["agriculture", "salary", "business", "other"];
 
-            } catch (error) {
-                console.error(error);
-                alert('Error: ' + error.message);
-            } finally {
-                btn.textContent = 'Submit Application';
-                btn.disabled = false;
-            }
-        });
-    </script>
+function value(id) {
+  return (document.getElementById(id).value || "").trim();
+}
+
+function totalIncome() {
+  return incomeIds.reduce((sum, id) => {
+    return sum + Math.max(0, Number(document.getElementById(id).value) || 0);
+  }, 0);
+}
+
+function updateTotal() {
+  document.getElementById("totalIncome").textContent =
+    "₹ " + totalIncome().toLocaleString("en-IN");
+}
+
+incomeIds.forEach(id => {
+  document.getElementById(id).addEventListener("input", updateTotal);
+});
+
+document.getElementById("date").value =
+  new Date().toISOString().slice(0, 10);
+
+function numberToWords(number) {
+  if (number === 0) return "zero";
+
+  const ones = [
+    "", "one", "two", "three", "four", "five", "six", "seven",
+    "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+    "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"
+  ];
+
+  const tens = [
+    "", "", "twenty", "thirty", "forty", "fifty",
+    "sixty", "seventy", "eighty", "ninety"
+  ];
+
+  function underThousand(n) {
+    let result = "";
+
+    if (n >= 100) {
+      result += ones[Math.floor(n / 100)] + " hundred";
+      n %= 100;
+      if (n) result += " ";
+    }
+
+    if (n < 20) {
+      result += ones[n];
+    } else {
+      result += tens[Math.floor(n / 10)];
+      if (n % 10) result += " " + ones[n % 10];
+    }
+
+    return result;
+  }
+
+  const units = [
+    ["crore", 10000000],
+    ["lakh", 100000],
+    ["thousand", 1000],
+    ["", 1]
+  ];
+
+  let result = "";
+
+  for (const [name, value] of units) {
+    const part = Math.floor(number / value);
+
+    if (part) {
+      result += (result ? " " : "") + underThousand(part);
+      if (name) result += " " + name;
+      number %= value;
+    }
+  }
+
+  return result || "zero";
+}
+
+function wrappedText(doc, text, x, y, width) {
+  const lines = doc.splitTextToSize(text, width);
+  doc.text(lines, x, y);
+  return y + lines.length * 5;
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    alert("PDF library not loaded. Please check internet connection.");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF("p", "mm", "a4");
+
+  const left = 16;
+  const width = 178;
+  let y = 18;
+
+  doc.setFont("times", "bold");
+  doc.setFontSize(16);
+  doc.text("SELF DECLARATION", 105, y, { align: "center" });
+
+  y += 12;
+  doc.setFont("times", "normal");
+  doc.setFontSize(10.5);
+
+  y = wrappedText(doc,
+    "I Smt / Sri / Kumari " + value("applicantName"),
+    left, y, width) + 2;
+
+  y = wrappedText(doc,
+    "Son / Daughter / Wife of Shri " + value("parentName") +
+    "     Age: " + value("age"),
+    left, y, width) + 2;
+
+  y = wrappedText(doc,
+    "Year: " + value("year") +
+    "     Caste: " + value("caste") +
+    "     Sub Caste: " + (value("subCaste") || "—"),
+    left, y, width) + 2;
+
+  y = wrappedText(doc,
+    "Resident of village: " + value("village") +
+    ", PO: " + value("po") + ", PS: " + value("ps"),
+    left, y, width) + 2;
+
+  y = wrappedText(doc,
+    "Tahasil: " + value("tahasil") +
+    "     District: " + value("district") +
+    "     State: " + value("state") +
+    "     PIN: " + value("pin"),
+    left, y, width) + 5;
+
+  const total = totalIncome();
+
+  doc.setFont("times", "bold");
+  doc.setFontSize(11);
+  doc.text("Annual Family Income Details Declaration:", left, y);
+  y += 7;
+
+  doc.setFont("times", "normal");
+  doc.setFontSize(10);
+
+  y = wrappedText(doc,
+    "I hereby declare that the total annual income of my family from all sources during the financial year " +
+    value("financialYear") + " is Rs. " +
+    total.toLocaleString("en-IN") + " (Rupees " +
+    numberToWords(Math.round(total)) +
+    " only) as per the details given below:",
+    left, y, width) + 4;
+
+  const rows = [
+    ["1", "Agriculture Land / Farming / Horticulture", value("agriculture") || "0"],
+    ["2", "Salary / Wages / Remuneration / Pension", value("salary") || "0"],
+    ["3", "Business / Trade / Commerce / Profession", value("business") || "0"],
+    ["4", "Other Sources (Rent, Interest, etc.)", value("other") || "0"]
+  ];
+
+  doc.setFontSize(9);
+
+  rows.forEach(row => {
+    doc.text(row[0] + ". " + row[1], left, y);
+    doc.text("Rs. " + Number(row[2]).toLocaleString("en-IN"), 194, y, {
+      align: "right"
+    });
+    y += 7;
+  });
+
+  y += 3;
+  doc.setFont("times", "bold");
+  doc.text("Total Annual Family Income: Rs. " +
+    total.toLocaleString("en-IN"), left, y);
+
+  y += 10;
+  doc.setFont("times", "normal");
+  doc.setFontSize(10);
+
+  y = wrappedText(doc,
+    "I do hereby declare that, the information given above and in the enclosed documents is true to the best of my knowledge and belief, and nothing has been concealed therein.",
+    left, y, width) + 5;
+
+  y = wrappedText(doc,
+    "I am well aware of the fact that, if the information given by me is proved false / not true, I will be liable for action as per the law. Also, if any benefits availed by me shall be summarily withdrawn.",
+    left, y, width) + 12;
+
+  if (y > 255) {
+    doc.addPage();
+    y = 20;
+  }
+
+  doc.text("Date: " + value("date"), left, y);
+  y += 9;
+  doc.text("Place: " + value("place"), left, y);
+
+  doc.setFont("times", "bold");
+  doc.text("Signature of the Candidate", 194, y + 12, {
+    align: "right"
+  });
+
+  const filename = value("applicantName")
+    .replace(/[^a-z0-9-_]+/gi, "_");
+
+  doc.save("Self-Declaration-" + filename + ".pdf");
+});
+
+form.addEventListener("reset", function() {
+  setTimeout(() => {
+    updateTotal();
+    document.getElementById("date").value =
+      new Date().toISOString().slice(0, 10);
+  }, 0);
+});
+
+updateTotal();
+</script>
 </body>
 </html>
