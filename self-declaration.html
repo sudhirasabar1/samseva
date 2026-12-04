@@ -4,141 +4,341 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SAMSEVA | Self Declaration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kalam:wght@400&family=Homemade+Apple&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
-:root{--green:#087a46;--dark:#064b2c;--light:#eaf7ef;--line:#d8e3dc;--ink:#1e2a23}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f7f4;color:var(--ink)}
-header{background:linear-gradient(120deg,var(--dark),var(--green));color:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{font-size:26px;font-weight:800;letter-spacing:2px}.brand small{display:block;font-size:12px;letter-spacing:1px;font-weight:500;margin-top:5px}
-header a{color:white;text-decoration:none;border:1px solid #ffffff80;padding:10px 16px;border-radius:8px}
-main{max-width:1250px;margin:28px auto;padding:0 16px}
-.heading{text-align:center;margin-bottom:22px}.heading h1{margin:0;color:var(--dark);font-size:28px}.heading p{color:#607267;margin:8px 0}
-.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(330px,.9fr);gap:22px;align-items:start}
-.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #163d2410;padding:22px}
-.panel h2{font-size:19px;margin:0 0 18px;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+:root{--green:#087a46;--dark:#064b2c;--light:#eaf7ef;--line:#d8e3dc;--ink:#1e2a23;--pen:#1a2fa8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f7f4;color:var(--ink)}
+header{background:linear-gradient(120deg,var(--dark),var(--green));color:#fff;padding:16px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:2px}.brand small{display:block;font-size:11px;letter-spacing:1px;font-weight:500;margin-top:4px}
+header a{color:#fff;text-decoration:none;border:1px solid #ffffff80;padding:9px 14px;border-radius:8px;font-size:14px;white-space:nowrap}
+main{max-width:1350px;margin:22px auto 90px;padding:0 14px}
+.heading{text-align:center;margin-bottom:18px}.heading h1{margin:0;color:var(--dark);font-size:27px}.heading p{color:#607267;margin:8px 0;font-size:14px}
+
+/* mobile tabs */
+.tabs{display:none;gap:8px;margin-bottom:14px;position:sticky;top:0;z-index:20;background:#f3f7f4;padding:8px 0}
+.tabs button{flex:1;background:#e7eee9;color:var(--dark);padding:12px;border-radius:10px;font-size:15px}
+.tabs button.on{background:var(--green);color:#fff}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.95fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #163d2410;padding:20px}
+.panel h2{font-size:18px;margin:0 0 16px;color:var(--dark);border-bottom:1px solid var(--line);padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
 label{font-size:13px;font-weight:700;color:#405348}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;font-size:14px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid #9bd7b4;border-color:var(--green)}
-.note{font-size:12px;color:#718076;margin-top:5px}
-.income-title{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--dark);padding-top:7px}
-.total-box{grid-column:1/-1;background:var(--light);border:1px solid #c6e8d2;border-radius:9px;padding:13px;display:flex;justify-content:space-between;gap:12px;font-weight:800}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-button{border:0;border-radius:9px;padding:13px 17px;font-weight:700;font-size:14px;cursor:pointer}
-.primary{background:var(--green);color:white}.secondary{background:#e7eee9;color:var(--dark)}
-.preview-wrap{position:sticky;top:15px}
-.preview-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+input,select{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:8px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus{outline:2px solid #9bd7b4;border-color:var(--green)}
+input[readonly]{background:#f2f6f3;color:#555}
+.note{font-size:12px;color:#718076;margin-top:6px}
+.sec-title{grid-column:1/-1;font-size:14px;font-weight:800;color:var(--dark);padding-top:8px}
+.total-box{grid-column:1/-1;background:var(--light);border:1px solid #c6e8d2;border-radius:9px;padding:12px;display:flex;flex-direction:column;gap:4px;font-weight:800}
+.total-box .row{display:flex;justify-content:space-between;gap:10px}
+.total-box small{font-weight:500;color:#4d6355}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:13px 17px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.6;cursor:wait}
+.primary{background:var(--green);color:#fff}.secondary{background:#e7eee9;color:var(--dark)}
+.preview-wrap{position:sticky;top:12px}
+.preview-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .preview-label h2{margin:0;border:0;padding:0}
 .live{font-size:11px;background:#e3f8eb;color:#087a46;padding:5px 9px;border-radius:20px;font-weight:800}
-.paper{background:white;border:1px solid #d7d7d7;padding:24px 22px;min-height:600px;color:#111;font-family:"Times New Roman",serif;box-shadow:0 3px 12px #0000000c}
-.paper h3{text-align:center;text-decoration:underline;font-size:18px;margin:0 0 22px}
-.paper p{font-size:14px;line-height:1.75;margin:0 0 13px}
-.paper .blank{display:inline-block;min-width:65px;border-bottom:1px dotted #555;min-height:16px;padding:0 3px}
-.paper .wide{min-width:110px}.paper .sig{display:flex;justify-content:space-between;margin-top:42px;font-size:14px}
-.paper .income{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:13px}
-.paper .income td{border:1px solid #777;padding:6px}
-.paper .income td:last-child{text-align:right;width:100px}
-footer{text-align:center;color:#7a887f;font-size:12px;padding:25px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.preview-wrap{position:static}.paper{min-height:0}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:16px}.heading h1{font-size:23px}.paper{padding:18px 14px}}
-@media print{body{background:white}.form-panel,header,.heading,footer,.preview-label{display:none!important}.layout{display:block}.preview-wrap{position:static}.panel{border:0;box-shadow:none;padding:0}.paper{border:0;box-shadow:none;min-height:0}}
+.fontpick{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;flex-wrap:wrap}
+.fontpick select{width:auto;padding:8px 10px;font-size:14px}
+.stage{width:100%;overflow:hidden;background:#dfe6e1;border-radius:8px}
+.scaler{transform-origin:top left}
+
+/* ===== A4 paper 794 x 1123 px (real margins ~ 20mm) ===== */
+.paper{--lh:33px;width:794px;height:1123px;background:#fff;color:#111;padding:76px 76px 0 80px;overflow:hidden;
+  font-family:"Times New Roman",Times,serif;font-size:17px;line-height:var(--lh);box-shadow:0 4px 18px #0003}
+.paper h3{text-align:center;text-decoration:underline;text-underline-offset:5px;font-size:24px;margin:0 0 28px;line-height:32px;letter-spacing:1px}
+.paper p{margin:0 0 16px;text-align:justify;text-justify:inter-word;hyphens:manual}
+.paper .sub{font-weight:700;text-decoration:underline;text-underline-offset:3px;margin:10px 0 8px;text-align:left}
+.paper .v{display:inline-block;min-width:60px;max-width:100%;border-bottom:1px solid #333;padding:0 8px;margin:0 3px;
+  font-family:'Caveat',cursive;font-size:24px;line-height:24px;font-weight:500;color:var(--pen);text-align:center;vertical-align:baseline;white-space:nowrap}
+.paper .v.w{min-width:170px}.paper .v.s{min-width:44px}
+.paper table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:16px;line-height:24px}
+.paper th,.paper td{border:1px solid #333;padding:7px 10px;height:38px}
+.paper th{background:#f1f1f1;font-weight:700;text-align:left}
+.paper td.sl{width:64px;text-align:center}
+.paper td.amt{width:200px;white-space:nowrap}
+.paper td.amt .ink{font-family:'Caveat',cursive;font-size:24px;color:var(--pen);line-height:22px;margin-left:8px}
+.paper tr.tot td{font-weight:700}
+.paper .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px}
+.paper .sigwrap{display:flex;flex-direction:column;align-items:center;min-width:240px}
+.paper .sigwrap img{display:none;max-height:80px;max-width:230px;object-fit:contain;margin-bottom:2px}
+.paper .foot .sig{text-align:center;padding-top:4px;min-width:240px;border-top:1px solid #333}
+.stage{padding:14px;background:#d9e1dc}
+.sigbox{grid-column:1/-1;border:1px dashed #9bc4aa;border-radius:10px;padding:14px;background:#f8fcf9}
+.sigbox .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.sigbox .thumb{width:130px;height:60px;border:1px solid #cbd8cf;border-radius:6px;background:#fff;display:none;object-fit:contain}
+.sigbox .chk{display:flex;gap:8px;align-items:center;font-weight:500;font-size:13px;margin-top:10px}
+.sigbox .chk input{width:auto}
+.sigbox input[type=file]{padding:9px;font-size:14px}
+.sigbox .rm{padding:9px 12px;font-size:13px;display:none}
+footer{text-align:center;color:#7a887f;font-size:12px;padding:20px}
+
+/* mobile bottom bar */
+.bar{display:none}
+@media(max-width:1000px){
+  .tabs{display:flex}
+  .layout{grid-template-columns:1fr}
+  .preview-wrap{position:static}
+  body[data-tab="form"] .preview-wrap{display:none}
+  body[data-tab="preview"] .form-panel{display:none}
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;border-top:1px solid var(--line);z-index:30;backdrop-filter:blur(6px)}
+  .bar button{flex:1;padding:14px 8px}
+  .form-panel .actions{display:none}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .panel{padding:14px}.preview-wrap.panel{padding:10px}.stage{padding:8px}.heading h1{font-size:22px}
+  .brand{font-size:19px}
+}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  header,.heading,footer,.form-panel,.preview-label,.fontpick,.tabs,.bar{display:none!important}
+  main,.layout{display:block!important;margin:0;padding:0;max-width:none}
+  .preview-wrap{display:block!important}
+  .panel{border:0;box-shadow:none;padding:0;border-radius:0}
+  .stage{background:none;height:auto!important;overflow:visible;padding:0!important}
+  .scaler{transform:none!important}
+  .paper{box-shadow:none;width:210mm;height:296mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
-<body>
-<header><div class="brand">SAMSEVA<small>ONLINE SERVICE CENTER</small></div><a href="index.html">← Back to Home</a></header>
+<body data-tab="form">
+<header><div class="brand">SAMSEVA<small>ONLINE SERVICE CENTER</small></div><a href="index.html">← Home</a></header>
 <main>
-<div class="heading"><h1>Self Declaration Form</h1><p>Fill the details and check the live preview before downloading.</p></div>
+<div class="heading"><h1>Self Declaration Form</h1><p>Details bharein — handwritten A4 form ka live preview saath me banega.</p></div>
+
+<div class="tabs"><button type="button" id="tabForm" class="on">✍️ Fill Details</button><button type="button" id="tabPrev">📄 Live Preview</button></div>
+
 <div class="layout">
 <section class="panel form-panel">
 <h2>Applicant Details</h2>
-<form id="declarationForm">
+<form id="declarationForm" autocomplete="off">
 <div class="grid">
-<div class="field"><label for="applicantName">Applicant Full Name *</label><input id="applicantName" required placeholder="Enter full name"></div>
-<div class="field"><label for="parentName">Father / Husband / Guardian Name *</label><input id="parentName" required placeholder="Enter name"></div>
-<div class="field"><label for="age">Age *</label><input id="age" type="number" min="1" required placeholder="Age in years"></div>
-<div class="field"><label for="year">Year (if applicable)</label><input id="year" placeholder="Enter year"></div>
-<div class="field"><label for="caste">Caste *</label><input id="caste" required placeholder="Enter caste"></div>
-<div class="field"><label for="subCaste">Sub-caste</label><input id="subCaste" placeholder="Enter sub-caste"></div>
+<div class="field"><label for="applicantName">Smt / Sri / Kumari (Full Name) *</label><input id="applicantName" required placeholder="Enter full name"></div>
+<div class="field"><label for="parentName">Son / Daughter / Wife of Shri *</label><input id="parentName" required placeholder="Father / Husband name"></div>
+<div class="field"><label for="age">Age *</label><input id="age" type="number" inputmode="numeric" min="1" required placeholder="Age in years"></div>
+<div class="field"><label for="year">Year</label><input id="year" inputmode="numeric" placeholder="e.g. 2026"></div>
+<div class="field"><label for="caste">Caste *</label>
+ <select id="caste" required><option value="">Select</option><option>SC</option><option>ST</option><option>OBC</option><option>SEBC</option><option>General</option></select></div>
+<div class="field"><label for="subCaste">Sub Caste</label><input id="subCaste" placeholder="Enter sub caste"></div>
 <div class="field"><label for="village">Village *</label><input id="village" required></div>
-<div class="field"><label for="po">Post Office *</label><input id="po" required></div>
-<div class="field"><label for="ps">Police Station *</label><input id="ps" required></div>
+<div class="field"><label for="po">PO (Post Office) *</label><input id="po" required></div>
+<div class="field"><label for="ps">PS (Police Station) *</label><input id="ps" required></div>
 <div class="field"><label for="tahasil">Tahasil *</label><input id="tahasil" required></div>
 <div class="field"><label for="district">District *</label><input id="district" required></div>
-<div class="field"><label for="state">State</label><input id="state" value="Odisha"></div>
-<div class="field"><label for="pin">PIN Code</label><input id="pin" inputmode="numeric" maxlength="6" placeholder="6 digit PIN"></div>
-<div class="field"><label for="financialYear">Financial Year *</label><input id="financialYear" required placeholder="e.g. 2026-27"></div>
-<div class="income-title">Annual Family Income (₹)</div>
-<div class="field"><label for="agriculture">Agriculture</label><input id="agriculture" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="salary">Salary / Employment</label><input id="salary" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="business">Business / Trade</label><input id="business" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="other">Other Income</label><input id="other" type="number" min="0" step="1" value="0"></div>
-<div class="total-box"><span>Total Annual Family Income</span><span>₹ <span id="totalDisplay">0</span></span></div>
+<div class="field"><label for="state">State</label><input id="state" value="Odisha" readonly></div>
+<div class="field"><label for="pin">PIN Code *</label><input id="pin" inputmode="numeric" maxlength="6" required placeholder="6 digit PIN"></div>
+<div class="field"><label for="financialYear">Financial Year *</label><input id="financialYear" required placeholder="e.g. 2025-26"></div>
+
+<div class="sec-title">Annual Family Income (₹)</div>
+<div class="field"><label for="agriculture">1. Agriculture Land / Farming / Horticulture</label><input id="agriculture" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+<div class="field"><label for="salary">2. Salary / Wages / Remuneration / Pension</label><input id="salary" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+<div class="field"><label for="business">3. Business / Trade / Commerce / Profession</label><input id="business" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+<div class="field"><label for="other">4. Other Sources (Rent, Interest, etc.)</label><input id="other" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+<div class="total-box"><div class="row"><span>Total Annual Family Income</span><span>₹ <span id="totalDisplay">0</span></span></div><small id="wordsDisplay">Zero</small></div>
+
+<div class="sigbox"><label for="signFile">Signature of the Candidate (optional upload)</label>
+<input id="signFile" type="file" accept="image/*">
+<div class="row"><img class="thumb" id="signThumb" alt="Signature"><button type="button" class="secondary rm" id="signRemove">Remove signature</button></div>
+<label class="chk"><input type="checkbox" id="signClean" checked> Background hatayein (white paper transparent)</label>
+<p class="note" style="margin:6px 0 0">Safed kagaz par kale/neele pen se sign karke photo upload karein. Photo sidha rakhein aur achhi roshni me lein.</p></div>
 <div class="field"><label for="date">Date *</label><input id="date" type="date" required></div>
 <div class="field"><label for="place">Place *</label><input id="place" required placeholder="Place"></div>
 </div>
-<p class="note">Please verify all information before printing or saving as PDF.</p>
-<div class="actions"><button class="primary" type="button" id="downloadPdf">Download PDF</button><button class="secondary" type="button" id="printForm">Print Preview</button><button class="secondary" type="reset">Clear Form</button></div>
+<p class="note">Total aur "Rupees ... only" (shabdon me) apne aap ban jayega. Download se pehle sab details check kar lein.</p>
+<div class="actions"><button class="primary" type="button" data-act="pdf">Download PDF (A4)</button><button class="secondary" type="button" data-act="print">Print</button><button class="secondary" type="reset">Clear</button></div>
 </form>
 </section>
+
 <section class="panel preview-wrap">
-<div class="preview-label"><h2>Live Preview</h2><span class="live">● LIVE</span></div>
-<div class="paper" id="livePreview">
+<div class="preview-label"><h2>Live Preview (A4)</h2><span class="live">● LIVE</span></div>
+<div class="fontpick"><label for="fontSel">Handwriting:</label>
+<select id="fontSel">
+<option value="'Caveat',cursive|25px|22px">Caveat (neat)</option>
+<option value="'Kalam',cursive|20px|20px">Kalam (round)</option>
+<option value="'Reenie Beanie',cursive|30px|22px">Reenie Beanie (fast)</option>
+<option value="'Homemade Apple',cursive|16px|20px">Homemade Apple (cursive)</option>
+</select></div>
+<div class="stage" id="stage"><div class="scaler" id="scaler">
+<div class="paper" id="paper">
 <h3>SELF DECLARATION</h3>
-<p>I, <span class="blank wide" id="pvName"></span>, son/daughter/wife of <span class="blank wide" id="pvParent"></span>, aged <span class="blank" id="pvAge"></span> years, (year <span class="blank" id="pvYear"></span>), belonging to caste <span class="blank" id="pvCaste"></span> and sub-caste <span class="blank" id="pvSubCaste"></span>, resident of village <span class="blank wide" id="pvVillage"></span>, Post Office <span class="blank" id="pvPO"></span>, Police Station <span class="blank" id="pvPS"></span>, Tahasil <span class="blank" id="pvTahasil"></span>, District <span class="blank" id="pvDistrict"></span>, State <span class="blank" id="pvState"></span>, PIN <span class="blank" id="pvPIN"></span>, hereby declare the following details:</p>
-<p>My family's annual income for the financial year <span class="blank" id="pvFY"></span> is as follows:</p>
-<table class="income"><tr><td>Agriculture</td><td>₹ <span id="pvAgriculture">0</span></td></tr><tr><td>Salary / Employment</td><td>₹ <span id="pvSalary">0</span></td></tr><tr><td>Business / Trade</td><td>₹ <span id="pvBusiness">0</span></td></tr><tr><td>Other Income</td><td>₹ <span id="pvOther">0</span></td></tr><tr><td><b>Total Annual Family Income</b></td><td><b>₹ <span id="pvTotal">0</span></b></td></tr></table>
-<p>I hereby declare that the information furnished above is true and correct to the best of my knowledge and belief. If any information is found to be false, I shall be responsible for the consequences as per rules.</p>
-<div class="sig"><div>Date: <span class="blank" id="pvDate"></span><br><br>Place: <span class="blank" id="pvPlace"></span></div><div style="text-align:right;margin-top:25px">Signature of Applicant</div></div>
-</div>
+<p>I Smt / Sri / Kumari <span class="v w" id="pvName"></span> Son / Daughter / Wife of Shri <span class="v w" id="pvParent"></span> Age <span class="v s" id="pvAge"></span> Year <span class="v" id="pvYear"></span>, Caste <span class="v" id="pvCaste"></span> (SC/ST/OBC/SEBC/General), Sub Caste <span class="v" id="pvSubCaste"></span>, Resident of village <span class="v w" id="pvVillage"></span>, PO: <span class="v" id="pvPO"></span>, PS <span class="v" id="pvPS"></span>, Tahasil: <span class="v" id="pvTahasil"></span>, District <span class="v" id="pvDistrict"></span>, State: <span class="v" id="pvState"></span>, PIN: <span class="v" id="pvPIN"></span></p>
+<p class="sub">Annual Family Income Details Declaration:</p>
+<p>I hereby declare that the total annual income of my family from all sources during the financial year <span class="v" id="pvFY"></span> is ₹ <span class="v" id="pvTotal2"></span> (Rupees <span class="v w" id="pvWords"></span> only) as per the details given below:</p>
+<table>
+<tr><th>Sl. No.</th><th>Source of Income</th><th>Annual Income Amount (in ₹)</th></tr>
+<tr><td class="sl">1</td><td>Agriculture Land / Farming / Horticulture</td><td class="amt">₹<span class="ink" id="pvAgriculture"></span></td></tr>
+<tr><td class="sl">2</td><td>Salary / Wages / Remuneration / Pension</td><td class="amt">₹<span class="ink" id="pvSalary"></span></td></tr>
+<tr><td class="sl">3</td><td>Business / Trade / Commerce / Profession</td><td class="amt">₹<span class="ink" id="pvBusiness"></span></td></tr>
+<tr><td class="sl">4</td><td>Other Sources (Rent, Interest, etc.)</td><td class="amt">₹<span class="ink" id="pvOther"></span></td></tr>
+<tr class="tot"><td colspan="2">Total Annual Family Income:</td><td class="amt">₹<span class="ink" id="pvTotal"></span></td></tr>
+</table>
+<p>I do hereby declare that, the information given above and in the enclosed documents is true to the best of my knowledge and belief, and nothing has been concealed therein.</p>
+<p>I am well aware of the fact that, if the information given by me is proved false/ not true, I will be liable for action as per the law. Also, if any benefits availed by me shall be summarily withdrawn.</p>
+<div class="foot"><div>Date: <span class="v" id="pvDate"></span><br>Place: <span class="v" id="pvPlace"></span></div><div class="sigwrap"><img id="pvSign" alt=""><div class="sig">Signature of the Candidate</div></div></div>
+</div></div></div>
 </section>
 </div>
 </main>
+<div class="bar"><button class="secondary" type="button" id="barSwitch">📄 Preview</button><button class="primary" type="button" data-act="pdf">Download PDF</button></div>
 <footer>SAMSEVA • Online Service Center</footer>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-const form=document.getElementById('declarationForm');
+const $=id=>document.getElementById(id);
+const form=$('declarationForm'),paper=$('paper'),stage=$('stage'),scaler=$('scaler');
 const incomeIds=['agriculture','salary','business','other'];
-const previewMap={applicantName:'pvName',parentName:'pvParent',age:'pvAge',year:'pvYear',caste:'pvCaste',subCaste:'pvSubCaste',village:'pvVillage',po:'pvPO',ps:'pvPS',tahasil:'pvTahasil',district:'pvDistrict',state:'pvState',pin:'pvPIN',financialYear:'pvFY',agriculture:'pvAgriculture',salary:'pvSalary',business:'pvBusiness',other:'pvOther',date:'pvDate',place:'pvPlace'};
+const map={applicantName:'pvName',parentName:'pvParent',age:'pvAge',year:'pvYear',caste:'pvCaste',subCaste:'pvSubCaste',village:'pvVillage',po:'pvPO',ps:'pvPS',tahasil:'pvTahasil',district:'pvDistrict',state:'pvState',pin:'pvPIN',financialYear:'pvFY',place:'pvPlace'};
+const incMap={agriculture:'pvAgriculture',salary:'pvSalary',business:'pvBusiness',other:'pvOther'};
+
 function money(n){return Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});}
-function totalIncome(){return incomeIds.reduce((sum,id)=>sum+Math.max(0,Number(document.getElementById(id).value)||0),0);}
-function updateLivePreview(){
-  Object.entries(previewMap).forEach(([inputId,previewId])=>{
-    const input=document.getElementById(inputId), target=document.getElementById(previewId);
-    if(input&&target)target.textContent=input.value.trim()||' ';
-  });
-  const total=totalIncome();
-  document.getElementById('totalDisplay').textContent=money(total);
-  document.getElementById('pvTotal').textContent=money(total);
-  incomeIds.forEach(id=>document.getElementById('pv'+id.charAt(0).toUpperCase()+id.slice(1)).textContent=money(document.getElementById(id).value));
+function totalIncome(){return incomeIds.reduce((s,id)=>s+Math.max(0,Math.floor(Number($(id).value)||0)),0);}
+const ones=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+const tens=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+function below100(n){return n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?' '+ones[n%10]:'');}
+function below1000(n){const h=Math.floor(n/100),r=n%100;return (h?ones[h]+' Hundred'+(r?' ':''):'')+(r?below100(r):'');}
+function words(n){
+  if(!n)return 'Zero';
+  const parts=[];
+  const cr=Math.floor(n/10000000);n%=10000000;
+  const lk=Math.floor(n/100000);n%=100000;
+  const th=Math.floor(n/1000);n%=1000;
+  if(cr)parts.push(below100(cr>99?cr%100:cr)+' Crore');
+  if(lk)parts.push(below100(lk)+' Lakh');
+  if(th)parts.push(below100(th)+' Thousand');
+  if(n)parts.push(below1000(n));
+  return parts.join(' ');
 }
-form.addEventListener('input',updateLivePreview);
-form.addEventListener('change',updateLivePreview);
-form.addEventListener('reset',()=>setTimeout(updateLivePreview,0));
-document.getElementById('printForm').addEventListener('click',()=>{updateLivePreview();window.print();});
-document.getElementById('downloadPdf').addEventListener('click',()=>{
-  updateLivePreview();
-  if(!form.reportValidity())return;
-  if(!window.jspdf){alert('PDF library could not load. Please check internet connection and try again.');return;}
-  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
-  const left=18,right=192,width=174;let y=20;
-  doc.setFont('times','bold');doc.setFontSize(16);doc.text('SELF DECLARATION',105,y,{align:'center'});y+=13;
-  doc.setFont('times','normal');doc.setFontSize(11);
-  const val=id=>document.getElementById(id).value.trim()||'________';
-  const paragraphs=[
-    `I, ${val('applicantName')}, son/daughter/wife of ${val('parentName')}, aged ${val('age')} years, (year ${val('year')}), belonging to caste ${val('caste')} and sub-caste ${val('subCaste')}, resident of village ${val('village')}, Post Office ${val('po')}, Police Station ${val('ps')}, Tahasil ${val('tahasil')}, District ${val('district')}, State ${val('state')}, PIN ${val('pin')}, hereby declare the following details:`,
-    `My family's annual income for the financial year ${val('financialYear')} is as follows:`
-  ];
-  paragraphs.forEach(p=>{const lines=doc.splitTextToSize(p,width);doc.text(lines,left,y);y+=lines.length*6+5;});
-  const rows=[['Agriculture',money(val('agriculture'))],['Salary / Employment',money(val('salary'))],['Business / Trade',money(val('business'))],['Other Income',money(val('other'))],['Total Annual Family Income',money(totalIncome())]];
-  rows.forEach((r,i)=>{if(y>255){doc.addPage();y=20;}doc.rect(left,y,width,8);doc.text(r[0],left+3,y+5.5);doc.text('Rs. '+r[1],right-3,y+5.5,{align:'right'});y+=8;});
-  y+=8;const declaration='I hereby declare that the information furnished above is true and correct to the best of my knowledge and belief. If any information is found to be false, I shall be responsible for the consequences as per rules.';
-  const lines=doc.splitTextToSize(declaration,width);if(y+lines.length*6>265){doc.addPage();y=20;}doc.text(lines,left,y);y+=lines.length*6+20;
-  if(y>260){doc.addPage();y=25;}
-  doc.text('Date: '+val('date'),left,y);doc.text('Place: '+val('place'),left,y+9);doc.text('Signature of Applicant',right,y+20,{align:'right'});
-  doc.save('SAMSEVA-Self-Declaration.pdf');
+function fmtDate(v){if(!v)return '';const [y,m,d]=v.split('-');return d+'-'+m+'-'+y;}
+const nb='\u00A0';
+function update(){
+  Object.entries(map).forEach(([i,p])=>{$(p).textContent=$(i).value.trim()||nb;});
+  $('pvDate').textContent=fmtDate($('date').value)||nb;
+  incomeIds.forEach(id=>{const v=Math.max(0,Math.floor(Number($(id).value)||0));$(incMap[id]).textContent=v?money(v):'0';});
+  const t=totalIncome();
+  $('totalDisplay').textContent=money(t);
+  $('wordsDisplay').textContent=words(t)+' Rupees only';
+  $('pvTotal').textContent=money(t);
+  $('pvTotal2').textContent=money(t)+'/-';
+  $('pvWords').textContent=words(t);
+  autoLH();
+}
+function fit(){
+  const pad=parseFloat(getComputedStyle(stage).paddingLeft)||0;
+  const s=Math.min(1,(stage.clientWidth-2*pad)/794);
+  scaler.style.transform='scale('+s+')';
+  scaler.style.width='794px';
+  stage.style.height=(1123*s+2*pad)+'px';
+}
+function autoLH(){
+  for(let lh=34;lh>=26;lh--){
+    paper.style.setProperty('--lh',lh+'px');
+    if(paper.scrollHeight<=1123)break;
+  }
+}
+$('fontSel').addEventListener('change',e=>{
+  const [f,sz,lh]=e.target.value.split('|');
+  paper.style.setProperty('--hw',f);
+  paper.querySelectorAll('.v,.ink').forEach(el=>{el.style.fontFamily=f;el.style.fontSize=sz;});
+  autoLH();
 });
-document.getElementById('date').value=new Date().toISOString().slice(0,10);
-updateLivePreview();
+form.addEventListener('input',update);
+form.addEventListener('change',update);
+form.addEventListener('reset',()=>setTimeout(update,0));
+window.addEventListener('resize',fit);
+
+/* tabs (mobile) */
+function setTab(t){
+  document.body.dataset.tab=t;
+  $('tabForm').classList.toggle('on',t==='form');
+  $('tabPrev').classList.toggle('on',t==='preview');
+  $('barSwitch').textContent=t==='form'?'📄 Preview':'✍️ Edit';
+  update();fit();window.scrollTo({top:0,behavior:'smooth'});
+}
+$('tabForm').onclick=()=>setTab('form');
+$('tabPrev').onclick=()=>{if(!form.reportValidity()&&false)return;setTab('preview');};
+$('barSwitch').onclick=()=>setTab(document.body.dataset.tab==='form'?'preview':'form');
+
+async function makePdf(btn){
+  update();
+  if(!form.reportValidity()){setTab('form');form.reportValidity();return;}
+  if(!window.jspdf||!window.html2canvas){alert('PDF library load nahi hui. Internet check karke dobara try karein.');return;}
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Preparing...';
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const holder=document.createElement('div');
+    holder.style.cssText='position:fixed;left:-10000px;top:0;width:794px;height:1123px;';
+    const clone=paper.cloneNode(true);holder.appendChild(clone);document.body.appendChild(holder);
+    const canvas=await html2canvas(clone,{scale:2.5,backgroundColor:'#ffffff',width:794,height:1123,useCORS:true});
+    document.body.removeChild(holder);
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    doc.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',0,0,210,297);
+    doc.save('SAMSEVA-Self-Declaration.pdf');
+  }catch(e){alert('PDF banane me error aaya. Dobara try karein.');console.error(e);}
+  btn.disabled=false;btn.textContent=old;
+}
+document.querySelectorAll('[data-act="pdf"]').forEach(b=>b.addEventListener('click',()=>makePdf(b)));
+document.querySelectorAll('[data-act="print"]').forEach(b=>b.addEventListener('click',()=>{update();if(document.body.dataset.tab==='form'&&innerWidth<=1000)document.body.dataset.tab='preview';window.print();}));
+
+/* signature upload */
+let signSrc=null;
+function renderSign(){
+  const img=$('pvSign'),th=$('signThumb'),rm=$('signRemove');
+  if(!signSrc){img.style.display='none';img.removeAttribute('src');th.style.display='none';rm.style.display='none';return;}
+  const im=new Image();
+  im.onload=()=>{
+    const maxW=700,sc=Math.min(1,maxW/im.width);
+    const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+    const x=c.getContext('2d',{willReadFrequently:true});
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+    let url;
+    if($('signClean').checked){
+      const d=x.getImageData(0,0,c.width,c.height),a=d.data;
+      let minX=c.width,minY=c.height,maxX=0,maxY=0;
+      for(let i=0;i<a.length;i+=4){
+        const lum=0.299*a[i]+0.587*a[i+1]+0.114*a[i+2];
+        let al=lum>215?0:lum<130?255:Math.round((215-lum)/85*255);
+        if(al>0){const px=(i/4)%c.width,py=Math.floor(i/4/c.width);
+          if(px<minX)minX=px;if(px>maxX)maxX=px;if(py<minY)minY=py;if(py>maxY)maxY=py;
+          a[i]=Math.min(a[i],40);a[i+1]=Math.min(a[i+1],50);a[i+2]=Math.min(Math.max(a[i+2],60),150);
+        }
+        a[i+3]=al;
+      }
+      x.putImageData(d,0,0);
+      if(maxX>minX&&maxY>minY){
+        const pad=6,w=maxX-minX+2*pad,h=maxY-minY+2*pad,o=document.createElement('canvas');o.width=w;o.height=h;
+        o.getContext('2d').drawImage(c,minX-pad,minY-pad,w,h,0,0,w,h);
+        url=o.toDataURL('image/png');
+      }else url=c.toDataURL('image/png');
+    }else url=c.toDataURL('image/jpeg',0.92);
+    img.src=url;img.style.display='block';
+    th.src=url;th.style.display='block';rm.style.display='inline-block';
+  };
+  im.src=signSrc;
+}
+$('signFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!f.type.startsWith('image/')){alert('Sirf image file upload karein.');e.target.value='';return;}
+  if(f.size>8*1024*1024){alert('Image 8MB se choti honi chahiye.');e.target.value='';return;}
+  const r=new FileReader();r.onload=()=>{signSrc=r.result;renderSign();};r.readAsDataURL(f);
+});
+$('signClean').addEventListener('change',renderSign);
+$('signRemove').addEventListener('click',()=>{signSrc=null;$('signFile').value='';renderSign();});
+form.addEventListener('reset',()=>{signSrc=null;setTimeout(renderSign,0);});
+
+$('date').value=new Date().toISOString().slice(0,10);
+update();fit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{update();fit();});
 </script>
 </body>
 </html>
